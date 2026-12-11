@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — S.N.R.S. GENXERAAI</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header id="gx-navbar" class="navbar"></header>
+
+  <main class="container">
+    <div id="admin-root"></div>
+  </main>
+
+  <div id="admin-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal" style="max-width: 740px;">
+      <div class="modal-header">
+        <div>
+          <span id="admin-modal-badge" class="badge badge-navy">Admin</span>
+          <h2 id="admin-modal-title" class="modal-title mt-1"></h2>
+        </div>
+        <button type="button" id="admin-modal-close" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <footer id="gx-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/contact-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

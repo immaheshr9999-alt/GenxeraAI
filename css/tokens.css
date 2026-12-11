@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+:root {
+  /* S.N.R.S. GENXERAAI Corporate Palette */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --navy: #0b1f3a;
+  --navy-light: #15325b;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+
+  /* Electric Blue Accents */
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-electric: #2563eb;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+
+  /* Semantic / Status */
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --success-border: #a7f3d0;
+
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+
+  --purple: #4338ca;
+  --purple-soft: #eef2ff;
+  --purple-border: #c7d2fe;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radius & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-md: 0 6px 18px rgba(11, 31, 58, 0.07);
+  --shadow-lg: 0 18px 40px rgba(11, 31, 58, 0.14);
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 74px;
+}

@@ -1,0 +1,26 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native
+
+spring:
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/snrs_genxeraai?useSSL=true&serverTimezone=UTC}
+    username: ${MYSQL_USER:}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  admin:
+    email: ${ADMIN_EMAIL:genxeraai@gmail.com}
+    password: ${ADMIN_PASSWORD:}
+  jwt:
+    secret: ${JWT_SECRET:}
+    admin-expiration-ms: ${JWT_ADMIN_EXPIRATION_MS:3600000}
+    student-expiration-ms: ${JWT_STUDENT_EXPIRATION_MS:86400000}
+  security:
+    cookie-secure: ${COOKIE_SECURE:true}
+

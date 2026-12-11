@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Courses — S.N.R.S. GENXERAAI</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header id="gx-navbar" class="navbar"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-success">S.N.R.S. GENXERAAI Technical Courses</span>
+          <h1 class="section-title mt-1" style="font-size: 1.75rem;">Technical Courses</h1>
+          <p class="section-subtitle">
+            Structured instructor-led courses with detailed syllabus modules. Submit an enrollment request with your unified student account.
+          </p>
+        </div>
+        <a href="dashboard.html?tab=enrollments" class="btn btn-secondary">My Course Enrollments →</a>
+      </div>
+
+      <div class="filter-bar">
+        <input id="course-search" type="search" class="input" placeholder="Search courses by title or topic..." />
+        <select id="course-category-filter" class="select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Artificial Intelligence">Artificial Intelligence</option>
+          <option value="Programming & Software Engineering">Programming & Software Engineering</option>
+        </select>
+      </div>
+
+      <div id="courses-grid" class="grid grid-3"></div>
+      <div id="courses-enquiry-section" class="mt-3"></div>
+    </div>
+  </main>
+
+  <div id="course-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="course-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span id="course-modal-badge" class="badge badge-primary">Course Enrollment</span>
+          <h2 id="course-modal-title" class="modal-title mt-1"></h2>
+        </div>
+        <button type="button" id="course-modal-close" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="course-modal-body"></div>
+    </div>
+  </div>
+
+  <footer id="gx-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/contact-config.js"></script>
+  <script src="js/contact-components.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/courses.js"></script>
+</body>
+</html>

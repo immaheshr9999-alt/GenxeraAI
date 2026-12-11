@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — S.N.R.S. GENXERAAI</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header id="gx-navbar" class="navbar"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="badge badge-primary">Official Contact Channels</span>
+          <h1 class="section-title mt-1" style="font-size: 2rem;">Get in Touch with S.N.R.S. GENXERAAI</h1>
+          <p class="section-subtitle">
+            Have questions about our internship programs or technical courses? Contact our team for assistance.
+          </p>
+        </div>
+      </div>
+
+      <!-- Official Contact Cards (S. Prasanna Rahul & Ravi Mahesh Babu) -->
+      <div id="contact-cards-container" class="mb-3"></div>
+
+      <div class="grid grid-2 mt-3">
+        <div class="card">
+          <h2 class="section-title" style="font-size: 1.2rem;">Company Information</h2>
+          <p class="muted text-sm mt-1">
+            Official portal operated directly by S.N.R.S. GENXERAAI for student internship programs and technical courses.
+          </p>
+          <div class="card mt-3" style="background: var(--bg); padding: 16px;">
+            <p class="text-sm mb-1"><strong>Company:</strong> S.N.R.S. GENXERAAI</p>
+            <p class="text-sm mb-1"><strong>Tagline:</strong> Where Curiosity Meets Clarity</p>
+            <p class="text-sm mb-1">
+              <strong>Official Website:</strong>
+              <a href="https://www.genxeraai.com" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: underline;">www.genxeraai.com</a>
+            </p>
+            <div id="contact-summary-lines" class="text-sm mt-2"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="font-size: 1.2rem;">Send an Enquiry Message</h2>
+          <p class="text-xs subtle mt-1">Your enquiry is saved to our portal database and prepares a pre-filled WhatsApp message for +91 9392643272.</p>
+
+          <div id="contact-handoff-box" class="mt-2"></div>
+
+          <form id="contact-form" class="mt-3">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label" for="cnt-name">Full Name *</label>
+                <input id="cnt-name" type="text" class="input" required placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cnt-mobile">Mobile Number *</label>
+                <input id="cnt-mobile" type="tel" class="input" required placeholder="+91 9876543210" />
+              </div>
+            </div>
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label" for="cnt-email">Email Address *</label>
+                <input id="cnt-email" type="email" class="input" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cnt-type">Enquiry Type *</label>
+                <select id="cnt-type" class="select">
+                  <option value="Internship Enquiry">Internship Enquiry</option>
+                  <option value="Course Enquiry">Course Enquiry</option>
+                  <option value="Pricing & Offers">Pricing & Offers</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cnt-subject">Subject *</label>
+              <input id="cnt-subject" type="text" class="input" required placeholder="Short summary of your enquiry" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cnt-msg">Complete Message *</label>
+              <textarea id="cnt-msg" class="textarea" rows="4" required placeholder="Write your full message..."></textarea>
+            </div>
+            <div class="form-group">
+              <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;" class="text-xs muted">
+                <input id="cnt-consent" type="checkbox" required style="margin-top:2px;" />
+                <span>I consent to share my submitted enquiry details with S.N.R.S. GENXERAAI via WhatsApp (+91 9392643272).</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Enquiry & Prepare WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="gx-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/contact-config.js"></script>
+  <script src="js/contact-components.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function () {
+      GenXUI.renderNavbar("contact");
+      GenXUI.renderFooter();
+      GenXContact.ContactDetails.renderContactCards("contact-cards-container");
+      GenXContact.WhatsAppChatWidget.init();
+
+      document.getElementById("contact-summary-lines").innerHTML = window.GenXContactConfig.CONTACTS.map(
+        (c) => `<div><strong>${GenXUI.escapeHtml(c.name)}</strong> – <a href="${GenXUI.escapeHtml(c.telHref)}" class="contact-phone-link">${GenXUI.escapeHtml(c.phoneDisplay)}</a></div>`
+      ).join("");
+
+      await GenXAPI.fetchMe();
+      GenXUI.renderNavbar("contact");
+
+      document.getElementById("contact-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById("cnt-name").value.trim(),
+          mobile: document.getElementById("cnt-mobile").value.trim(),
+          email: document.getElementById("cnt-email").value.trim(),
+          enquiryType: document.getElementById("cnt-type").value,
+          subject: document.getElementById("cnt-subject").value.trim(),
+          message: document.getElementById("cnt-msg").value.trim()
+        };
+
+        try {
+          await GenXAPI.submitContact(payload);
+          const waMsg = window.GenXContactConfig.buildGeneralEnquiryWhatsAppMessage(payload);
+          const handoffBox = document.getElementById("contact-handoff-box");
+          handoffBox.innerHTML = GenXContact.renderWhatsAppHandoffHtml({
+            heading: "Enquiry Saved!",
+            statusText: "Stored in S.N.R.S. GENXERAAI database.",
+            messageText: waMsg
+          });
+          GenXContact.bindWhatsAppHandoffActions(handoffBox, waMsg, true);
+          e.target.reset();
+          GenXUI.showToast("Enquiry saved! Ready to open WhatsApp.");
+        } catch (err) {
+          GenXUI.showToast(err.message);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

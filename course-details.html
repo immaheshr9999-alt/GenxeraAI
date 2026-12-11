@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Details — S.N.R.S. GENXERAAI</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header id="gx-navbar" class="navbar"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="mb-2">
+        <a href="courses.html" class="text-sm" style="color: var(--primary); font-weight: 600;">← Back to All Technical Courses</a>
+      </div>
+      <div id="course-detail-root">
+        <div class="card"><p class="muted mb-0">Loading course details...</p></div>
+      </div>
+      <div id="course-detail-enquiry-section" class="mt-3"></div>
+    </div>
+  </main>
+
+  <footer id="gx-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/contact-config.js"></script>
+  <script src="js/contact-components.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function () {
+      GenXUI.renderNavbar("courses");
+      GenXUI.renderFooter();
+      GenXContact.WhatsAppChatWidget.init();
+      GenXContact.ContactDetails.renderEnquiryStrip("course-detail-enquiry-section", {
+        title: "Need Guidance on This Technical Course?",
+        subtitle: "Contact our S.N.R.S. GENXERAAI team by phone or WhatsApp.",
+        waMessage: window.GenXContactConfig.WHATSAPP_ENQUIRY_OPTIONS[1].message
+      });
+
+      const root = document.getElementById("course-detail-root");
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      if (!id) {
+        root.innerHTML = `<div class="card"><p class="muted mb-0">No course ID provided. <a href="courses.html" style="color:var(--primary);">Browse courses</a></p></div>`;
+        return;
+      }
+
+      try {
+        const me = await GenXAPI.fetchMe();
+        const user = me ? me.user : null;
+        GenXUI.renderNavbar("courses");
+
+        const { course } = await GenXAPI.getCourse(id);
+        let existingEnr = null;
+        if (GenXAPI.isStudent(user)) {
+          const dash = await GenXAPI.getStudentDashboard();
+          existingEnr = (dash.enrollments || []).find((e) => e.courseId === course.id) || null;
+        }
+
+        root.innerHTML = `
+          <div class="grid grid-2" style="grid-template-columns: 1.35fr 0.85fr; align-items: start;">
+            <div class="card">
+              <div class="flex-wrap">
+                <span class="badge badge-success">${GenXUI.escapeHtml(course.category)}</span>
+                <span class="badge badge-neutral">${course.modules.length} Syllabus Modules</span>
+              </div>
+              <h1 class="section-title mt-2" style="font-size: 1.85rem;">${GenXUI.escapeHtml(course.title)}</h1>
+              <p class="muted mt-2">${GenXUI.escapeHtml(course.overview)}</p>
+
+              <h2 class="text-sm mt-3 mb-2">Topics Covered</h2>
+              <div class="flex-wrap">
+                ${(course.topicsCovered || []).map((t) => `<span class="badge badge-primary">${GenXUI.escapeHtml(t)}</span>`).join("")}
+              </div>
+
+              <h2 class="text-sm mt-3 mb-2">Learning Objectives</h2>
+              <ul class="text-sm muted" style="padding-left: 18px; margin-top: 4px;">
+                ${(course.learningObjectives || []).map((obj) => `<li>${GenXUI.escapeHtml(obj)}</li>`).join("")}
+              </ul>
+
+              <h2 class="text-sm mt-3 mb-2">Detailed Syllabus</h2>
+              <div style="display: grid; gap: 8px;">
+                ${course.modules
+                  .map(
+                    (m) => `
+                    <div style="padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg);">
+                      <strong class="text-sm">${GenXUI.escapeHtml(m.title)}</strong>
+                      <p class="text-xs muted mt-1 mb-0">${GenXUI.escapeHtml(m.summary || "")}</p>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+
+              <div class="card mt-3" style="background: var(--bg); padding: 16px;">
+                <h3 class="text-sm mb-2">Course Information</h3>
+                <div class="text-sm" style="display: grid; gap: 6px;">
+                  <div><strong>Duration:</strong> ${GenXUI.escapeHtml(course.duration)}</div>
+                  <div><strong>Course Mode:</strong> ${GenXUI.escapeHtml(course.mode)}</div>
+                  <div><strong>Eligibility:</strong> ${GenXUI.escapeHtml(course.eligibility)}</div>
+                  <div><strong>Prerequisites:</strong> ${GenXUI.escapeHtml(course.prerequisites)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="section-title" style="font-size: 1.15rem;">Course Fee & Enrollment</h2>
+              ${GenXUI.renderPricingBlock(course.pricing)}
+              <p class="text-xs subtle mt-2">
+                Enrollment requests are reviewed by S.N.R.S. GENXERAAI administration. No online payment is collected on this portal at this stage.
+              </p>
+
+              <div class="mt-3">
+                ${
+                  existingEnr
+                    ? `<div class="banner banner-success mb-0">
+                        <span>Status: <strong>${GenXUI.escapeHtml(existingEnr.status)}</strong> (${existingEnr.progressPct}%)</span>
+                        <a href="dashboard.html?tab=enrollments" class="btn btn-success btn-sm">Go to Dashboard</a>
+                      </div>`
+                    : GenXAPI.isAdmin(user)
+                    ? `<a href="admin.html?tab=courses" class="btn btn-secondary btn-block">Manage in Admin Portal</a>`
+                    : !user
+                    ? `<a href="${GenXUI.buildAuthRedirectUrl("course-details.html", "enroll", course.id)}" class="btn btn-primary btn-block">
+                        Login / Register to Enroll Now
+                      </a>`
+                    : `<form id="detail-enroll-form">
+                        <div class="form-group">
+                          <label class="form-label" for="det-level">Current Skill Level (Optional)</label>
+                          <select id="det-level" class="select">
+                            <option value="">Select skill level (optional)</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                          </select>
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label" for="det-goal">Learning Goals *</label>
+                          <textarea id="det-goal" class="textarea" rows="3" required placeholder="What would you like to achieve in this course?"></textarea>
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label" for="det-cmsg">Additional Message (Optional)</label>
+                          <input id="det-cmsg" type="text" class="input" placeholder="Optional note or schedule question" />
+                        </div>
+                        <div class="form-group">
+                          <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;" class="text-xs muted">
+                            <input id="det-cconsent" type="checkbox" required style="margin-top:2px;" />
+                            <span>I consent to share my submitted enrollment details with S.N.R.S. GENXERAAI via WhatsApp (+91 9392643272).</span>
+                          </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Enroll Now</button>
+                      </form>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+
+        const form = document.getElementById("detail-enroll-form");
+        if (form) {
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+              const res = await GenXAPI.submitCourseEnrollment({
+                courseId: course.id,
+                skillLevel: document.getElementById("det-level").value,
+                learningObjectiveNote: document.getElementById("det-goal").value.trim(),
+                additionalMessage: document.getElementById("det-cmsg").value.trim()
+              });
+              const waMsg = window.GenXContactConfig.buildCourseWhatsAppMessage({
+                student: res.enrollment.student,
+                profile: res.enrollment.studentProfile,
+                course: res.enrollment.course,
+                enrollment: res.enrollment
+              });
+              const container = form.parentElement;
+              container.innerHTML = GenXContact.renderWhatsAppHandoffHtml({
+                heading: "Enrollment Request Saved!",
+                statusText: `Status: ${res.enrollment.status}`,
+                messageText: waMsg,
+                dashboardHref: "dashboard.html?tab=enrollments",
+                dashboardLabel: "Track Status"
+              });
+              GenXContact.bindWhatsAppHandoffActions(container, waMsg, true);
+              GenXUI.showToast("Course enrollment saved for admin review!");
+            } catch (err) {
+              GenXUI.showToast(err.message);
+            }
+          });
+        }
+      } catch (err) {
+        root.innerHTML = `<div class="card"><p class="muted mb-0">${GenXUI.escapeHtml(err.message)}</p></div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
+

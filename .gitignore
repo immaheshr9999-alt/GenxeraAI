@@ -1,0 +1,14 @@
+# Environment & Secrets (Never commit)
+.env
+.env.*
+!.env.example
+
+# Local Runtime Database
+data/db.json
+data/*.tmp
+
+# Dependencies & Build Outputs
+node_modules/
+spring-boot-backend/target/
+*.log
+

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrator Login — S.N.R.S. GENXERAAI</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header id="gx-navbar" class="navbar"></header>
+
+  <main class="section">
+    <div class="container" style="max-width: 460px;">
+      <div class="card">
+        <div class="flex-between mb-2">
+          <h1 class="section-title" style="font-size: 1.45rem;">Administrator Login</h1>
+          <span class="badge badge-navy">Restricted Access</span>
+        </div>
+        <p class="muted text-sm">
+          Sign in with your authorized S.N.R.S. GENXERAAI administrator account to manage internships,
+          courses, students, pricing, and certificates.
+        </p>
+
+        <div id="admin-login-error" class="banner banner-warning mt-2" style="display: none;"></div>
+
+        <form id="admin-login-form" class="mt-3" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="adm-email">Administrator Email</label>
+            <input id="adm-email" type="email" class="input" required placeholder="Enter administrator email" autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="adm-password">Password</label>
+            <div class="password-wrap">
+              <input id="adm-password" type="password" class="input" required placeholder="Enter password" autocomplete="current-password" />
+              <button type="button" class="password-toggle" id="adm-toggle-pw" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="adm-submit-btn" class="btn btn-navy btn-block">Login to Admin Dashboard</button>
+        </form>
+
+        <div class="text-xs subtle mt-3" style="padding-top: 14px; border-top: 1px solid var(--border);">
+          Students should use the <a href="auth.html" style="color: var(--primary); font-weight: 600;">Student Login Portal</a>.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="gx-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/contact-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function () {
+      GenXUI.renderNavbar("");
+      GenXUI.renderFooter();
+
+      const me = await GenXAPI.fetchMe();
+      if (me && GenXAPI.isAdmin(me.user)) {
+        window.location.href = "admin.html";
+        return;
+      }
+
+      const pwInput = document.getElementById("adm-password");
+      const toggleBtn = document.getElementById("adm-toggle-pw");
+      const errorBox = document.getElementById("admin-login-error");
+      const submitBtn = document.getElementById("adm-submit-btn");
+
+      toggleBtn.addEventListener("click", () => {
+        const isPw = pwInput.type === "password";
+        pwInput.type = isPw ? "text" : "password";
+        toggleBtn.textContent = isPw ? "Hide" : "Show";
+      });
+
+      document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorBox.style.display = "none";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verifying...";
+
+        try {
+          const data = await GenXAPI.adminLogin({
+            email: document.getElementById("adm-email").value.trim(),
+            password: pwInput.value
+          });
+          if (GenXAPI.isAdmin(data.user)) {
+            window.location.href = "admin.html";
+          } else {
+            throw new Error("Unauthorized account.");
+          }
+        } catch (err) {
+          errorBox.textContent = err.message;
+          errorBox.style.display = "flex";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Login to Admin Dashboard";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
