@@ -1,7 +1,7 @@
 /**
- * Vercel Serverless Function entrypoint forwarding /api/* requests to server.js
+ * Vercel Serverless Function entrypoint forwarding /api/* requests to lib/app.js
  */
-const { requestHandler } = require("../server.js");
+const { requestHandler } = require("../lib/app.js");
 
 module.exports = async (req, res) => {
   try {

@@ -2,7 +2,9 @@ FROM node:22-alpine
 
 WORKDIR /app
 
-COPY package.json server.js ./
+COPY package.json ./
+COPY lib ./lib
+COPY bin ./bin
 COPY assets ./assets
 COPY css ./css
 COPY js ./js
@@ -16,5 +18,5 @@ RUN mkdir -p /var/data && chown -R node:node /app /var/data
 USER node
 
 EXPOSE 8123
-CMD ["node", "server.js"]
+CMD ["node", "bin/server.js"]
 

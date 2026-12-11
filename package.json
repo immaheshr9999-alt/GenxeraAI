@@ -2,9 +2,8 @@
   "name": "snrs-genxeraai-portal",
   "version": "1.0.0",
   "description": "S.N.R.S. GENXERAAI Official Internship & Technical Courses Portal",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node bin/server.js"
   },
   "engines": {
     "node": ">=18.0.0"
