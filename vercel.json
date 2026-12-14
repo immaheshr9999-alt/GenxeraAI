@@ -1,27 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    {
-      "source": "/lib/(.*)",
-      "destination": "/api/index.js?__path=/api/__forbidden"
-    },
-    {
-      "source": "/bin/(.*)",
-      "destination": "/api/index.js?__path=/api/__forbidden"
-    },
-    {
-      "source": "/spring-boot-backend/(.*)",
-      "destination": "/api/index.js?__path=/api/__forbidden"
-    },
-    {
-      "source": "/(package\\.json|render\\.yaml|Dockerfile|vercel\\.json|\\.dockerignore|\\.env\\.example|DEPLOY\\.md)",
-      "destination": "/api/index.js?__path=/api/__forbidden"
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js?__path=/api/$1"
+  "functions": {
+    "server.js": {
+      "includeFiles": "{*.html,assets/**,css/**,js/**}"
     }
-  ],
+  },
   "headers": [
     {
       "source": "/(.*)",
@@ -33,4 +16,3 @@
     }
   ]
 }
-
